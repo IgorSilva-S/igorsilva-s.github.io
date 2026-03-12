@@ -1,0 +1,52 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --padding: 0 10%;
+    --primaryColor: #c3a5ff;
+    --primaryColorTransparent: #c3a5ffcc;
+}
+
+header {
+    width: 90%;
+    background-color: var(--primaryColor);
+    margin: 0 5%;
+    padding: 30px 80px;
+    border-radius: 0 0 30px 30px;
+    position: fixed;
+    transition-duration: .3s;
+    display: flex;
+    justify-content: space-between;
+}
+
+header.fullHeader {
+    width: 100%;
+    padding: 30px 10%;
+    margin: 0;
+    border-radius: 0;
+    background-color: var(--primaryColorTransparent);
+    backdrop-filter: blur(3px);
+}
+
+.hero {
+    width: 100%;
+    aspect-ratio: 16 / 7;
+    background-size: cover;
+    background-position: center;
+    background-image: url(../img/SOG.png);
+}
+
+.hero > div {
+    width: 100%;
+    height: 100%;
+    background-color: #0008;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 30px;
+    color: white;
+}
