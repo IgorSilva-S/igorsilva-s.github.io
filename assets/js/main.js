@@ -8,3 +8,6 @@ window.addEventListener('scroll', () => {
         header.classList.remove('fullHeader')
     }
 })
+
+//Hero Banner
+const heroBanner = document.getElementById('hero')

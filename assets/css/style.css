@@ -5,9 +5,16 @@
 }
 
 :root {
-    --padding: 0 10%;
+    --padding: 30px 10%;
     --primaryColor: #c3a5ff;
     --primaryColorTransparent: #c3a5ffcc;
+    --primary2: #8c52ff;
+    --primary3: #311c5b;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 78px;
 }
 
 header {
@@ -20,15 +27,58 @@ header {
     transition-duration: .3s;
     display: flex;
     justify-content: space-between;
+    z-index: 40;
+}
+
+header>div>a {
+    position: relative;
+    color: black;
+    text-decoration: none;
+}
+
+header>div>a::after {
+    width: 70%;
+    position: absolute;
+    height: 2px;
+    content: '';
+    background-color: #311c5b;
+    bottom: -2px;
+    left: 15%;
+    transform: scaleX(0);
+    transition-duration: .3s;
+}
+
+header>div>a:hover::after {
+    transform: scaleX(1);
+}
+
+header>div>a:active::after {
+    width: 100%;
+    left: 0;
 }
 
 header.fullHeader {
     width: 100%;
-    padding: 30px 10%;
+    padding: var(--padding);
     margin: 0;
     border-radius: 0;
     background-color: var(--primaryColorTransparent);
     backdrop-filter: blur(3px);
+}
+
+header>div {
+    display: flex;
+    gap: 20px;
+}
+
+footer {
+    width: 100%;
+    padding: var(--padding);
+    background-color: var(--primary3);
+    color: #f0f8ff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 .hero {
@@ -39,7 +89,7 @@ header.fullHeader {
     background-image: url(../img/SOG.png);
 }
 
-.hero > div {
+.hero>div {
     width: 100%;
     height: 100%;
     background-color: #0008;
@@ -49,4 +99,118 @@ header.fullHeader {
     flex-direction: column;
     gap: 30px;
     color: white;
+}
+
+section {
+    padding: var(--padding)
+}
+
+section.primaryStyler {
+    background-color: var(--primaryColor);
+}
+
+#about {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#about>.flexDiv {
+    flex-grow: 1;
+    max-width: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+#about>.flexDiv>h1 {
+    align-self: flex-start;
+}
+
+.userImage {
+    width: 60%;
+    aspect-ratio: 1;
+    background-color: aqua;
+}
+
+.carousel {
+    min-width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 40vh;
+    margin-top: 30px;
+    position: relative;
+}
+
+.carousel>button {
+    position: absolute;
+    width: 40px;
+    aspect-ratio: 1;
+    background-color: var(--primary2);
+    border: none;
+    border-radius: 50%;
+    top: calc(50% - 25px);
+    transition-duration: .3s;
+}
+
+.carousel>button:hover {
+    filter: brightness(1.2)
+}
+
+.carousel>button:active {
+    filter: brightness(0.8);
+}
+
+.carousel>button#previousButton {
+    left: 0;
+}
+
+.carousel>button#nextButton {
+    right: 0;
+}
+
+.carousel>button#previousButton:active {
+    left: -5px;
+}
+
+.carousel>button#nextButton:active {
+    right: -5px;
+}
+
+.carousel>.carouselItem {
+    flex-grow: 1;
+    height: 100%;
+    min-width: 33%;
+    max-width: 33%;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    flex-direction: column;
+}
+
+.carousel>.carouselItem>.carouselImage {
+    min-width: 75%;
+    max-width: 75%;
+    aspect-ratio: 16 / 9;
+    background-color: #e2e2e2;
+    background-position: center;
+    background-size: cover;
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+}
+
+.carousel>.carouselItem>.carouselImage>img {
+    min-width: 100%;
+    max-width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    transition-duration: .3s;
+}
+
+.carousel>.carouselItem>p {
+    font-size: 20px;
+    transition-duration: .3s;
 }
