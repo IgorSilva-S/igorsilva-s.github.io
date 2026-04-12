@@ -86,7 +86,8 @@ footer {
     aspect-ratio: 16 / 7;
     background-size: cover;
     background-position: center;
-    background-image: url(../img/SOG.png);
+    transition-duration: .3s;
+    user-select: none;
 }
 
 .hero>div {
@@ -131,7 +132,12 @@ section.primaryStyler {
 .userImage {
     width: 60%;
     aspect-ratio: 1;
-    background-color: aqua;
+    background-size: cover;
+    background-position: center;
+    background-image: url(../img/i/realI.jpg);
+    border-radius: 8px;
+    transition-duration: .3s;
+    background-color: var(--primaryColor);
 }
 
 .carousel {
@@ -213,4 +219,64 @@ section.primaryStyler {
 .carousel>.carouselItem>p {
     font-size: 20px;
     transition-duration: .3s;
+}
+
+.flexAlign {
+    width: 100%;
+    display: flex;
+    justify-content: space-evenly;
+    margin-top: 20px;
+    align-items: center;
+    padding: 20px 0;
+}
+
+.flexAlign>.socialBox {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    justify-content: center;
+    align-items: center;
+    color: black;
+    text-decoration: none;
+}
+
+.flexAlign>.socialBox>.socialIcon {
+    width: 90px;
+    aspect-ratio: 1;
+    mask-size: cover;
+    mask-position: center;
+    background-color: var(--primary2);
+    transition-duration: .3s;
+}
+
+.flexAlign>.socialBox:hover>.socialIcon {
+    margin-top: -20px;
+}
+
+.socialIcon[icon="wap"] {
+    mask-image: url(../img/SMIcons/1.png);
+}
+
+.socialIcon[icon="email"] {
+    mask-image: url(../img/SMIcons/2.png);
+}
+
+.socialIcon[icon="tlgr"] {
+    mask-image: url(../img/SMIcons/3.png);
+}
+
+.socialIcon[icon="ig"] {
+    mask-image: url(../img/SMIcons/4.png);
+}
+
+.socialIcon[icon="th"] {
+    mask-image: url(../img/SMIcons/5.png);
+}
+
+.socialIcon[icon="github"] {
+    mask-image: url(../img/SMIcons/6.png);
+}
+
+.socialIcon[icon="ldin"] {
+    mask-image: url(../img/SMIcons/7.png);
 }

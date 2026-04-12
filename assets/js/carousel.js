@@ -1,4 +1,5 @@
 let carouselNum = 0
+let runInt
 
 let projects = [
     {
@@ -12,6 +13,10 @@ let projects = [
     {
         'name': 'Hora Certa',
         'imageURL': '/assets/img/HoraCerta.png'
+    },
+    {
+        'name': 'Dream Viewer (Luciano + Igor)',
+        'imageURL': '/assets/img/DreamViewer.png'
     }
 ]
 
@@ -56,7 +61,6 @@ const nextBtn = document.getElementById('nextButton')
 nextBtn.addEventListener('click', () => {
     let len = projects.length - 3
     carouselNum++
-    console.log(carouselNum)
     if (carouselNum > len) {
         carouselNum = 0
     }
@@ -68,7 +72,6 @@ const prevBtn = document.getElementById('previousButton')
 prevBtn.addEventListener('click', () => {
     let len = projects.length - 3
     carouselNum--
-    console.log(carouselNum)
     if (carouselNum < 0) {
         carouselNum = len
     }

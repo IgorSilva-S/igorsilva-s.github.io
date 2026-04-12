@@ -15,6 +15,14 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     } else {
         projects.push(projects[0], projects[1])
+        runInt = setInterval(() => {
+            let moveLen = projects.length - 3
+            carouselNum++
+            if (carouselNum > moveLen) {
+                carouselNum = 0
+            }
+            moveCarousel()
+        }, 5000);
     }
 
     carouselImage.forEach((i, idx) => {
